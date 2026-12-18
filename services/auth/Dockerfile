@@ -10,8 +10,8 @@ COPY docker/build-backend.mjs docker/runtime-entry.mjs docker/healthcheck.mjs do
 COPY docs/openapi.yaml ./docs/openapi.yaml
 RUN node docker/build-backend.mjs auth
 
-FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS runtime-files
-RUN apk upgrade --no-cache && apk add --no-cache 'nodejs~24' ca-certificates
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime-files
+RUN apk upgrade --no-cache && apk add --no-cache nodejs=24.24.0-r0 sqlite-libs=3.54.1-r1 nghttp2-libs=1.70.0-r0 ca-certificates=20261020-r0
 COPY docker/minimal-rootfs.sh /minimal-rootfs.sh
 RUN sh /minimal-rootfs.sh /usr/bin/node
 
@@ -20,9 +20,9 @@ COPY --from=runtime-files /rootfs/ /
 WORKDIR /app
 COPY --from=build /src/.build/output/ /app/
 ENV PATH=/usr/bin NODE_ENV=production HOST=0.0.0.0 PORT=3001 LOG_LEVEL=info
-USER node
+USER 1000:1000
 EXPOSE 3001
-HEALTHCHECK --interval=30s --timeout=3s --start-period=2s --start-interval=250ms --retries=3 \
+HEALTHCHECK --interval=5s --timeout=3s --start-period=2s --retries=3 \
   CMD ["/usr/bin/node", "/app/healthcheck.mjs"]
 ENTRYPOINT ["/usr/bin/node", "/app/scripts/service.mjs"]
 CMD ["start"]

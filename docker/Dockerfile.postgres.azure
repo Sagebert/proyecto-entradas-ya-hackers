@@ -1,0 +1,9 @@
+FROM postgres:16-alpine3.24@sha256:39c81b2e7ff2cfdfbe6397eb75bffe03963fe596e17cfe73c0836fc6a8a79ca3
+# Actualizar dependencias Alpine y sustituir gosu (binario Go antiguo) por su-exec.
+# El entrypoint oficial conserva su interfaz para cambiar al usuario postgres.
+RUN apk upgrade --no-cache \
+    && apk add --no-cache su-exec=0.3-r0 \
+    && rm /usr/local/bin/gosu \
+    && sed -i 's/exec gosu /exec su-exec /g' /usr/local/bin/docker-entrypoint.sh
+USER 70:70
+HEALTHCHECK --interval=10s --timeout=3s --retries=5 CMD ["pg_isready", "-h", "127.0.0.1"]

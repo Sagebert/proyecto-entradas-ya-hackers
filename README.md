@@ -1,5 +1,15 @@
 # EntradasYa
 
+## Azure y Kubernetes
+
+EntradasYa se desplego y probo en AKS el 18/12/2026 con HTTPS, imagenes aprobadas por digest y permisos OIDC limitados. El [informe del despliegue real](docs/informe-despliegue-azure.md) incluye el pipeline aprobado, pruebas y estado de operacion. La [guia AKS](docs/despliegue-azure.md) y los [manifiestos Kubernetes](k8s/README.md) permiten reproducirlo. Se opera por sesiones para ahorrar credito: desde la raiz del proyecto, ejecutar `./scripts/azure/session.ps1 start` y, al terminar, `./scripts/azure/session.ps1 stop`.
+
+## Escaneos de seguridad en GitHub Actions
+
+El [pipeline de seguridad](.github/workflows/security.yml) analiza codigo, dependencias, Dockerfiles y las ocho imagenes antes de aprobar el cambio. Usa Hadolint, Gitleaks, Semgrep, Checkov, OSV-Scanner, TruffleHog, Trivy, Grype y Dockle como controles obligatorios. Por decision del propietario del 18 de diciembre de 2026, **Tenable Cloud Security** y **CyberLens AI** son opcionales: se activan con `ENABLE_TENABLE=true` y `ENABLE_CYBERLENS=true`. Si se activan, errores o hallazgos bloquean; si no, no se afirma que hayan ejecutado.
+
+La [guia de seguridad](docs/seguridad-pipelines.md) explica los escaneos, pruebas, configuracion de cuentas, limitaciones y evidencia. Tenable y CyberLens requieren cuentas; CyberLens tambien necesita un entorno HTTPS de pruebas accesible desde su servicio.
+
 ## Imagenes optimizadas y medidas
 
 Las ocho imagenes usan compilacion por etapas y una etapa final `scratch`, con ejecutables y bibliotecas minimas. No incluyen shell, npm ni compiladores. El lanzador aplica usuario sin privilegios, disco de solo lectura, limites de recursos y volumenes persistentes. Se conservan los mismos comandos `INICIAR-DOCKER.cmd` y `DETENER-DOCKER.cmd`.
