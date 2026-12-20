@@ -2,7 +2,11 @@
 
 ## Azure y Kubernetes
 
-EntradasYa se desplego y probo en AKS el 18/12/2026 con HTTPS, imagenes aprobadas por digest y permisos OIDC limitados. El [informe del despliegue real](docs/informe-despliegue-azure.md) incluye el pipeline aprobado, pruebas y estado de operacion. La [guia AKS](docs/despliegue-azure.md) y los [manifiestos Kubernetes](k8s/README.md) permiten reproducirlo. Se opera por sesiones para ahorrar credito: desde la raiz del proyecto, ejecutar `./scripts/azure/session.ps1 start` y, al terminar, `./scripts/azure/session.ps1 stop`.
+**Azure retirado el 20/12/2026.** EntradasYa se desplego y probo en AKS el 18/12/2026; despues se respaldo y verifico la instalacion en el PC del propietario y se elimino su infraestructura cloud. El codigo se conserva y el despliegue automatico Azure permanece deshabilitado. `session.ps1 start` no recrea el cluster eliminado.
+
+La [guia integral para otra IA](documentacion/GUIA-INTEGRAL-REPRODUCCION-PARA-OTRA-IA.md) describe arquitectura, API, Docker, seguridad, reproduccion y restauracion. El [resumen publico del respaldo y retiro](documentacion/RESPALDO-Y-RETIRO-DE-AZURE.md) contiene las verificaciones; los datos y claves del respaldo permanecen privados, fuera de GitHub.
+
+El [informe del despliegue original](docs/informe-despliegue-azure.md) es historico. La [guia AKS](docs/despliegue-azure.md) y los [manifiestos Kubernetes](k8s/README.md) sirven para preparar una instalacion nueva, previa autorizacion de gastos y revision de configuracion.
 
 ## Escaneos de seguridad en GitHub Actions
 

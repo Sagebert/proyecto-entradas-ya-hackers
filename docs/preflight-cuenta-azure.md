@@ -1,5 +1,7 @@
 # Preflight y decision de despliegue AKS
 
+> **Actualizacion operativa del 20/12/2026:** la infraestructura de EntradasYa en Azure fue eliminada despues de verificar un respaldo privado en el PC del propietario. Este documento conserva informacion historica o procedimientos para una instalacion nueva. No hay un AKS existente que iniciar con `session.ps1 start`; el despliegue automatico Azure permanece deshabilitado. Consultar el [respaldo y retiro](../documentacion/RESPALDO-Y-RETIRO-DE-AZURE.md) y la [guia integral actualizada](../documentacion/GUIA-INTEGRAL-REPRODUCCION-PARA-OTRA-IA.md). Los datos y claves del respaldo no se publican.
+
 Revisión realizada el 18 de diciembre de 2026 mediante Azure CLI, API ARM y Retail Prices API. Los datos de saldo, identificadores de facturación y cuenta se conservan únicamente en el informe privado `.local/azure/account-preflight.md`, ignorado por Git.
 
 ## Resultados de viabilidad

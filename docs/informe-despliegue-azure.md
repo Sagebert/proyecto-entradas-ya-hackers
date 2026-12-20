@@ -1,5 +1,7 @@
 # Despliegue real de EntradasYa en Azure
 
+> **Actualizacion operativa del 20/12/2026:** la infraestructura de EntradasYa en Azure fue eliminada despues de verificar un respaldo privado en el PC del propietario. Este documento conserva informacion historica o procedimientos para una instalacion nueva. No hay un AKS existente que iniciar con `session.ps1 start`; el despliegue automatico Azure permanece deshabilitado. Consultar el [respaldo y retiro](../documentacion/RESPALDO-Y-RETIRO-DE-AZURE.md) y la [guia integral actualizada](../documentacion/GUIA-INTEGRAL-REPRODUCCION-PARA-OTRA-IA.md). Los datos y claves del respaldo no se publican.
+
 El 18/12/2026 se desplego y verifico EntradasYa en AKS. El [pipeline completo aprobado](https://github.com/masterkof2021/proyecto-entradas-ya-hackers/actions/runs/50275157815) publico y desplego la revision `9e059a9b41d732084eb0229319793878b7b55ffd`. El [resumen verificable](evidencias-despliegue-azure.json) conserva digests, migraciones, comprobaciones y estado final. Los informes completos estan en los artefactos del run; su retencion es limitada.
 
 Direccion de la aplicacion durante las sesiones: [EntradasYa HTTPS](https://entradasya-207ae2e2-dev.spaincentral.cloudapp.azure.com/). La web requiere que AKS este encendido.

@@ -1,5 +1,7 @@
 # Despliegue académico en Azure Kubernetes Service
 
+> **Actualizacion operativa del 20/12/2026:** la infraestructura de EntradasYa en Azure fue eliminada despues de verificar un respaldo privado en el PC del propietario. Este documento conserva informacion historica o procedimientos para una instalacion nueva. No hay un AKS existente que iniciar con `session.ps1 start`; el despliegue automatico Azure permanece deshabilitado. Consultar el [respaldo y retiro](../documentacion/RESPALDO-Y-RETIRO-DE-AZURE.md) y la [guia integral actualizada](../documentacion/GUIA-INTEGRAL-REPRODUCCION-PARA-OTRA-IA.md). Los datos y claves del respaldo no se publican.
+
 Actualizacion del 18/12/2026: el laboratorio fue desplegado y probado con un nodo `Standard_D4s_v4` en Spain Central, ACR Basic y GitHub OIDC. Tenable/CyberLens son opcionales por decision del propietario; los escaneres abiertos conservan su bloqueo. HTTPS usa un nombre Azure regional y Let's Encrypt autorizado por el propietario. Consultar el [informe del despliegue real](informe-despliegue-azure.md) para evidencias y estado de operacion por sesiones.
 
 Uso por sesiones en PowerShell desde la raiz:
